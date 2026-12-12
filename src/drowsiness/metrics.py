@@ -10,6 +10,9 @@ from numpy.typing import ArrayLike
 
 Point: TypeAlias = Sequence[float]
 
+# Blink rate is measured over the trailing minute.
+BLINK_WINDOW_SECONDS = 60.0
+
 
 def euclidean_distance(p1: Point, p2: Point) -> float:
     """2D Euclidean distance between two points (extra coordinates ignored)."""
@@ -40,7 +43,9 @@ def eye_aspect_ratio(points: ArrayLike) -> float:
     return aspect_ratio([(p2, p6), (p3, p5)], (p1, p4))
 
 
-def mean_eye_aspect_ratio(left_points: ArrayLike, right_points: ArrayLike) -> tuple[float, float, float]:
+def mean_eye_aspect_ratio(
+    left_points: ArrayLike, right_points: ArrayLike
+) -> tuple[float, float, float]:
     """Return ``(left_ear, right_ear, mean_ear)``."""
     left = eye_aspect_ratio(left_points)
     right = eye_aspect_ratio(right_points)
@@ -80,7 +85,7 @@ def blink_rate_per_minute(
     blink_timestamps: Sequence[float],
     now: float,
     session_start: float,
-    window_seconds: float = 60.0,
+    window_seconds: float = BLINK_WINDOW_SECONDS,
 ) -> float:
     """Blinks per minute in the trailing window.
 

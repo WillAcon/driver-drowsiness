@@ -137,7 +137,9 @@ class AlertManager:
         player: SoundPlayer | None = None,
     ) -> None:
         self._config = config or AlertConfig()
-        self._player = player or (SystemSoundPlayer() if self._config.sound_enabled else NullSoundPlayer())
+        self._player = player or (
+            SystemSoundPlayer() if self._config.sound_enabled else NullSoundPlayer()
+        )
         self._last_alert: float | None = None
 
     @property

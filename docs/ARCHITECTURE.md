@@ -54,7 +54,7 @@ frame BGR
                    └─ HeadPoseEstimator.estimate ──► HeadPose
   └─ DrowsinessDetector.update(eye, mouth, head, t) ──► DrowsinessReport
         ├─ AlertManager.process(report)   (solo DROWSY, con cooldown)
-        ├─ SessionManager.log(report)     (eventos al cambiar estado)
+        ├─ SessionManager.log(report)     (eventos al cambiar estado o motivos)
         └─ render_frame(...)              (malla + HUD + banner)
 ```
 

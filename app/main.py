@@ -223,11 +223,9 @@ class Application:
             return
         try:
             result = session.result()
-            threshold = self._eye.calibrate(
-                result.open_ear_samples, result.closed_ear_samples
-            )
+            self._eye.set_threshold(result.ear_threshold)
             self._head.set_reference(CalibrationSession.neutral_pose(result))
-            logger.info("Calibración completada. Umbral EAR: %.3f", threshold)
+            logger.info("Calibración completada. Umbral EAR: %.3f", result.ear_threshold)
         except ValueError as exc:
             logger.warning("Calibración descartada: %s", exc)
             self._head.set_reference(self._previous_reference)

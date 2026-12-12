@@ -42,6 +42,7 @@ _REASON_LABELS = {
     "simulation": "simulacion",
 }
 
+
 def _format_reasons(reasons: tuple[str, ...]) -> str:
     if not reasons:
         return "senal no especificada"

@@ -180,12 +180,13 @@ def _reader(section: Mapping[str, Any], where: str) -> Callable[..., Any]:
 
 def _calibration(section: Mapping[str, Any]) -> CalibrationConfig:
     where = "detection.calibration"
+    get = _reader(section, where)
     _check_keys(section, where, {"enabled", "open_seconds", "closed_seconds", "neutral_seconds"})
     return CalibrationConfig(
-        enabled=_value(section, where, "enabled", _as_bool, True),
-        open_seconds=_value(section, where, "open_seconds", _as_float, 4.0, low=0.5),
-        closed_seconds=_value(section, where, "closed_seconds", _as_float, 3.0, low=0.5),
-        neutral_seconds=_value(section, where, "neutral_seconds", _as_float, 3.0, low=0.5),
+        enabled=get("enabled", _as_bool, True),
+        open_seconds=get("open_seconds", _as_float, 4.0, low=0.5),
+        closed_seconds=get("closed_seconds", _as_float, 3.0, low=0.5),
+        neutral_seconds=get("neutral_seconds", _as_float, 3.0, low=0.5),
     )
 
 

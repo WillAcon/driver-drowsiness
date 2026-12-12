@@ -102,7 +102,7 @@ configuración y los ángulos absolutos, que pueden tener sesgo.
 Con `session.log_events: true` (por defecto), en `sessions/`:
 
 - `session_<fecha>_events.jsonl`: evento inicial, un evento por cambio de estado
-  con métricas y razones, y un resumen final.
+  o de motivos con métricas y razones, y un resumen final.
 - `session_<fecha>_summary.csv`: duración, frames, segundos por estado,
   parpadeos, bostezos y estado final.
 

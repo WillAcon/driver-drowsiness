@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections import deque
 
 from .config import DetectionConfig, HeadPoseConfig
-from .metrics import blink_rate_per_minute, perclos
+from .metrics import BLINK_WINDOW_SECONDS, blink_rate_per_minute, perclos
 from .types import (
     DrowsinessReport,
     DrowsinessState,
@@ -275,6 +275,6 @@ class DrowsinessDetector:
         return perclos(list(self._samples), self._config.perclos_window_seconds)
 
     def _prune_blinks(self, timestamp: float) -> None:
-        cutoff = timestamp - 60.0
+        cutoff = timestamp - BLINK_WINDOW_SECONDS
         while self._blinks and self._blinks[0] < cutoff:
             self._blinks.popleft()
